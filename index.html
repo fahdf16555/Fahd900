@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stephen Bot Store</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">SB</div>
+      <div>
+        <div class="brand-title" id="siteName">Stephen Bot</div>
+        <div class="brand-sub" id="siteTagline">متجر البوتات والملفات الاحترافي</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a href="#home" data-i18n="nav_home">الرئيسية</a>
+      <a href="#products" data-i18n="nav_products">المنتجات</a>
+      <a href="#dashboard" data-i18n="nav_dashboard">لوحة التحكم</a>
+      <a href="#support" data-i18n="nav_support">الدعم</a>
+    </nav>
+
+    <div class="actions">
+      <div class="lang-switch">
+        <button class="flag-btn active" data-lang="ar" title="العربية">🇸🇦</button>
+        <button class="flag-btn" data-lang="en" title="English">🇺🇸</button>
+      </div>
+      <button class="ghost-btn" id="loginBtn" data-i18n="login">تسجيل الدخول</button>
+      <button class="ghost-btn" id="ownerBtn" data-i18n="owner_login">دخول المالك</button>
+      <button class="solid-btn" id="logoutBtn" style="display:none" data-i18n="logout">خروج</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="pill" data-i18n="hero_pill">عربي / English · Discord / Email</div>
+        <h1 data-i18n="hero_title">متجر Stephen Bot لبيع البوتات والملفات والروابط</h1>
+        <p data-i18n="hero_text">
+          واجهة احترافية بالأسود والأزرق، لوحة للمالك، تسجيل دخول بديسكورد أو الإيميل، إدارة منتجات، طلبات، كوبونات، إحصائيات، ودعم كامل.
+        </p>
+        <div class="hero-cta">
+          <a href="#products" class="solid-btn" data-i18n="browse_products">استعرض المنتجات</a>
+          <a href="#dashboard" class="ghost-btn" data-i18n="open_dashboard">افتح اللوحة</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-card"><span id="statProducts">0</span><small data-i18n="stat_products">منتج</small></div>
+          <div class="stat-card"><span id="statOrders">0</span><small data-i18n="stat_orders">طلب</small></div>
+          <div class="stat-card"><span id="statRevenue">0</span><small data-i18n="stat_revenue">إجمالي</small></div>
+        </div>
+      </div>
+      <div class="hero-panel">
+        <div class="panel-card">
+          <h3 data-i18n="quick_features">المميزات</h3>
+          <ul class="feature-list">
+            <li data-i18n="feature_1">بيع روابط دعوات البوتات</li>
+            <li data-i18n="feature_2">بيع ملفات المشاريع و ZIP</li>
+            <li data-i18n="feature_3">لوحة تحكم كاملة للمالك</li>
+            <li data-i18n="feature_4">دعم لغتين مع العلمين</li>
+            <li data-i18n="feature_5">Discord + Email login</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="products">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="products_title">المنتجات</h2>
+          <p data-i18n="products_sub">يمكنك إضافة أو تعديل أو حذف أي منتج من لوحة المالك.</p>
+        </div>
+        <div class="section-tools">
+          <input id="searchInput" class="input" type="search" placeholder="Search / بحث" />
+          <select id="categoryFilter" class="input">
+            <option value="all" data-i18n="all_categories">كل الفئات</option>
+            <option value="invite" data-i18n="cat_invites">روابط دعوات</option>
+            <option value="project" data-i18n="cat_projects">مشاريع</option>
+            <option value="file" data-i18n="cat_files">ملفات</option>
+            <option value="service" data-i18n="cat_services">خدمات</option>
+          </select>
+        </div>
+      </div>
+      <div id="productGrid" class="grid"></div>
+    </section>
+
+    <section class="section dashboard" id="dashboard">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="dashboard_title">لوحة التحكم</h2>
+          <p data-i18n="dashboard_sub">لوحة العميل ولوحة المالك داخل نفس الموقع.</p>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="customer" data-i18n="tab_customer">لوحة العميل</button>
+        <button class="tab-btn" data-tab="owner" data-i18n="tab_owner">لوحة المالك</button>
+        <button class="tab-btn" data-tab="settings" data-i18n="tab_settings">الإعدادات</button>
+      </div>
+
+      <div class="tab-panels">
+        <section class="tab-panel active" id="panel-customer">
+          <div class="split">
+            <div class="card">
+              <h3 data-i18n="profile">الملف الشخصي</h3>
+              <div id="userCard" class="mini-text"></div>
+            </div>
+            <div class="card">
+              <h3 data-i18n="my_orders">طلباتي</h3>
+              <div id="customerOrders" class="stack"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="panel-owner">
+          <div class="owner-lock" id="ownerLock">
+            <div class="card">
+              <h3 data-i18n="owner_only">محتوى المالك</h3>
+              <p data-i18n="owner_hint">قم بتسجيل دخول المالك أولًا لفتح لوحة الإدارة.</p>
+            </div>
+          </div>
+
+          <div id="ownerPanel" style="display:none">
+            <div class="split">
+              <div class="card">
+                <h3 data-i18n="manage_products">إدارة المنتجات</h3>
+                <form id="productForm" class="form-grid">
+                  <input class="input" name="name_ar" placeholder="اسم المنتج بالعربي" required />
+                  <input class="input" name="name_en" placeholder="Product name in English" required />
+                  <textarea class="input" name="desc_ar" placeholder="الوصف بالعربي" rows="3" required></textarea>
+                  <textarea class="input" name="desc_en" placeholder="Description in English" rows="3" required></textarea>
+                  <input class="input" name="price" type="number" min="0" step="0.1" placeholder="السعر" required />
+                  <select class="input" name="category">
+                    <option value="invite">روابط دعوات</option>
+                    <option value="project">مشاريع</option>
+                    <option value="file">ملفات</option>
+                    <option value="service">خدمات</option>
+                  </select>
+                  <input class="input" name="delivery" placeholder="رابط / ملف / نص التسليم" required />
+                  <label class="toggle-row"><input type="checkbox" name="active" checked /> <span data-i18n="active_product">منتج مفعّل</span></label>
+                  <button class="solid-btn" type="submit" data-i18n="save_product">حفظ المنتج</button>
+                </form>
+              </div>
+
+              <div class="card">
+                <h3 data-i18n="orders_admin">الطلبات</h3>
+                <div id="adminOrders" class="stack"></div>
+              </div>
+            </div>
+
+            <div class="split">
+              <div class="card">
+                <h3 data-i18n="coupons">الكوبونات</h3>
+                <form id="couponForm" class="form-grid">
+                  <input class="input" name="code" placeholder="CODE10" required />
+                  <input class="input" name="discount" type="number" min="1" max="100" placeholder="النسبة %" required />
+                  <button class="solid-btn" type="submit" data-i18n="save_coupon">حفظ الكوبون</button>
+                </form>
+                <div id="couponList" class="stack"></div>
+              </div>
+
+              <div class="card">
+                <h3 data-i18n="analytics">الإحصائيات</h3>
+                <div class="stats-grid">
+                  <div class="metric"><strong id="mTotalSales">0</strong><span data-i18n="metric_sales">مبيعات</span></div>
+                  <div class="metric"><strong id="mPending">0</strong><span data-i18n="metric_pending">معلّق</span></div>
+                  <div class="metric"><strong id="mDelivered">0</strong><span data-i18n="metric_delivered">مسلّم</span></div>
+                  <div class="metric"><strong id="mUsers">0</strong><span data-i18n="metric_users">مستخدمين</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="panel-settings">
+          <div class="split">
+            <div class="card">
+              <h3 data-i18n="site_settings">إعدادات الموقع</h3>
+              <form id="settingsForm" class="form-grid">
+                <input class="input" name="siteNameAr" placeholder="اسم الموقع بالعربي" />
+                <input class="input" name="siteNameEn" placeholder="Site name in English" />
+                <input class="input" name="taglineAr" placeholder="الشعار بالعربي" />
+                <input class="input" name="taglineEn" placeholder="Tagline in English" />
+                <button class="solid-btn" type="submit" data-i18n="save_settings">حفظ الإعدادات</button>
+              </form>
+            </div>
+            <div class="card">
+              <h3 data-i18n="support">الدعم</h3>
+              <form id="ticketForm" class="form-grid">
+                <input class="input" name="subject" placeholder="الموضوع" required />
+                <textarea class="input" name="message" rows="4" placeholder="الرسالة" required></textarea>
+                <button class="solid-btn" type="submit" data-i18n="send_ticket">إرسال تذكرة</button>
+              </form>
+              <div id="ticketsList" class="stack"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="section" id="support">
+      <div class="card">
+        <h3 data-i18n="support_center">مركز الدعم</h3>
+        <p data-i18n="support_text">الشراء، التسليم، التحديث، والاستفسارات عبر التذاكر.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Stephen Bot Store</span>
+    <span>Black · Blue · Arabic / English · Discord / Email</span>
+  </footer>
+
+  <div class="modal" id="authModal">
+    <div class="modal-card">
+      <button class="close-btn" data-close="authModal">×</button>
+      <h3 data-i18n="login_title">تسجيل الدخول</h3>
+      <div class="switcher">
+        <button class="switch-btn active" data-auth="discord">Discord</button>
+        <button class="switch-btn" data-auth="email">Email</button>
+      </div>
+      <form id="authForm" class="form-grid">
+        <input class="input" name="identity" placeholder="Discord / Email" required />
+        <input class="input" name="name" placeholder="الاسم" required />
+        <button class="solid-btn" type="submit" data-i18n="login_now">دخول</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="ownerModal">
+    <div class="modal-card">
+      <button class="close-btn" data-close="ownerModal">×</button>
+      <h3 data-i18n="owner_login_title">دخول المالك</h3>
+      <p class="mini-text" data-i18n="owner_pass_hint">اكتب رمز المالك لفتح لوحة الإدارة.</p>
+      <form id="ownerForm" class="form-grid">
+        <input class="input" name="code" type="password" placeholder="Owner code" required />
+        <button class="solid-btn" type="submit" data-i18n="open_owner">فتح اللوحة</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="checkoutModal">
+    <div class="modal-card">
+      <button class="close-btn" data-close="checkoutModal">×</button>
+      <h3 data-i18n="checkout">الدفع</h3>
+      <div id="checkoutContent" class="stack"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
